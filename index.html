@@ -1,0 +1,184 @@
+<!-- 1번 버전: 경남 마산·창원권 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2026 경남 타운홀 미팅 (마산·창원)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .petals-container {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -40px; width: 18px; height: 18px;
+      background: radial-gradient(ellipse at 30% 30%, #fff0f5, #ffb7c5 60%, #ff85a1);
+      border-radius: 150% 0 150% 0; opacity: 0.85; animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+    .card {
+      position: relative; width: 420px; min-height: 680px;
+      background: linear-gradient(160deg, #fff8fa 0%, #fff0f5 40%, #ffe4ec 100%);
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(255,130,170,0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(255,182,204,0.5);
+      padding: 48px 36px 40px; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    #page1 { display: flex; }
+    #page2 { display: none; }
+    .top-flowers { font-size: 28px; margin-bottom: 12px; animation: sway 3s infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .sub-title { font-size: 12px; color: #e07090; letter-spacing: 3px; margin-bottom: 8px; }
+    .main-title {
+      font-family: 'Nanum Myeongjo', serif; font-size: 24px; font-weight: 700; color: #c0336a; margin-bottom: 6px; white-space: nowrap;
+    }
+    .divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #ffb7c5, transparent); margin: 18px auto; }
+    .invite-text { font-size: 15px; color: #9b4f72; line-height: 1.9; margin-bottom: 10px; }
+    .invite-text strong { color: #c0336a; font-weight: 700; font-size: 17px; }
+    .secret-area { margin-top: 16px; width: 100%; }
+    .secret-input {
+      width: 180px; padding: 12px; border: 1.5px solid #ffb7c5; border-radius: 50px; text-align: center; outline: none;
+    }
+    .enter-btn {
+      padding: 12px 22px; background: linear-gradient(135deg, #ff85a1, #e05580); color: #fff; border: none; border-radius: 50px; cursor: pointer;
+    }
+    .info-cards { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .info-card {
+      background: rgba(255,255,255,0.75); border: 1.5px solid rgba(255,182,204,0.5); border-radius: 18px; padding: 14px 18px; text-align: left; display: flex; gap: 12px;
+    }
+    .info-icon { font-size: 22px; min-width: 32px; text-align: center; margin-top: 2px; }
+    .info-label { font-size: 10px; color: #e07090; font-weight: 700; margin-bottom: 3px; }
+    .info-value { font-size: 14px; color: #7a2e4f; font-weight: 600; line-height: 1.4; }
+    .info-sub { font-size: 12px; color: #b06080; margin-top: 2px; line-height: 1.4; }
+    .info-time { background: #ffe4ec; color: #c0336a; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; font-weight: bold; display: inline-block; }
+    .map-btn {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; background: #fff; border: 1px solid #ffb7c5; border-radius: 12px; color: #e05580; font-size: 11px; text-decoration: none; transition: all 0.2s;
+    }
+    .map-btn:hover { background: #ffe4ec; }
+    .content-list { list-style: none; margin-top: 4px; }
+    .content-list li { font-size: 13px; color: #7a2e4f; padding: 2px 0; display: flex; gap: 6px; }
+    .content-list li::before { content: '🌸'; font-size: 10px; }
+    .closing-msg {
+      margin-top: 14px; font-size: 13px; color: #c0607a; padding: 12px; background: rgba(255,255,255,0.6); border-radius: 16px; border: 1px dashed rgba(255,182,204,0.7); width: 100%;
+    }
+    @media (max-width: 480px) { .card { width: 95vw; padding: 36px 24px; } .main-title { font-size: 20px; } }
+  </style>
+</head>
+<body>
+<div class="petals-container" id="petalsContainer"></div>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <div class="top-flowers">🌸 🌺 🌸</div>
+  <div class="sub-title">✦ Secret Invitation ✦</div>
+  <div class="main-title">2026 경남 타운홀 미팅</div>
+  <div class="divider"></div>
+  <div style="margin: 16px 0; opacity: 0.85;">
+    <svg width="180" height="80" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <path d="M20 80 Q60 50 110 45 Q160 40 200 20" stroke="#d4a0b0" stroke-width="2.5" fill="none"/>
+       <circle cx="110" cy="45" r="5" fill="#ffb7c5"/> <circle cx="150" cy="30" r="4" fill="#ffc8d8"/>
+       <circle cx="80" cy="55" r="4" fill="#ffd1de"/>
+    </svg>
+  </div>
+  <p class="invite-text">
+    경남 마산·창원권<br/>
+    <strong>운영팀 여신들</strong>을 위한<br/>
+    특별한 봄날의 초대입니다 🌷<br/><br/>
+    소중한 인연과 함께<br/>따뜻한 봄을 나눠요 ✨
+  </p>
+  <div class="secret-area">
+    <div style="margin-bottom:10px; color:#c0607a; font-size:13px;">🔐 시크릿 코드를 입력해주세요</div>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <input type="text" class="secret-input" id="secretInput" placeholder="코드 입력" onkeydown="if(event.key==='Enter') checkCode()"/>
+      <button class="enter-btn" onclick="checkCode()">입장 🌸</button>
+    </div>
+    <div id="errorMsg" style="display:none; color:#e05580; font-size:12px; margin-top:10px;">💔 코드가 맞지 않아요.</div>
+  </div>
+  <p style="margin-top:auto; font-size:11px; color:rgba(192,51,106,0.55);">🤫 몰래 공유한 시크릿 코드를 입력해주세요</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+  <div class="top-flowers">🌸 🌺 🌸</div>
+  <div style="margin-bottom:4px;">
+    <div style="background:linear-gradient(135deg,#ffb7c5,#ff85a1); color:#fff; font-size:11px; padding:5px 16px; border-radius:50px; display:inline-block; margin-bottom:14px;">✦ You're Invited ✦</div>
+    <div class="main-title">2026 경남 타운홀 미팅</div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-icon">📅</div>
+      <div class="info-content">
+        <div class="info-label">Date</div>
+        <div class="info-value">2026년 4월 7일 (화)</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🏢</div>
+      <div class="info-content">
+        <div class="info-label">1부. Town Hall Meeting</div>
+        <span class="info-time">16:30 ~</span>
+        <div class="info-value">경남지역본부 회의실 5층</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🍷</div>
+      <div class="info-content">
+        <div class="info-label">2부. Dinner Party</div>
+        <span class="info-time">17:50 ~</span>
+        <div class="info-value">뜨라또리아 다젠나</div>
+        <div class="info-sub">창원시 마산회원구 합성동 722-10 (다이소 옆)</div>
+        <a href="https://map.naver.com/p/entry/place/21529822?c=15.00,0,0,2,dh&placePath=/home?from=map&fromPanelNum=1&additionalHeight=76&timestamp=202603261719&locale=ko&svcName=map_pcv5" target="_blank" class="map-btn">📍 네이버 지도 보기</a>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">💬</div>
+      <div class="info-content">
+        <div class="info-label">Contents</div>
+        <ul class="content-list">
+          <li>"효율적으로 일하는 문화" Q&A 세션</li>
+          <li>"우리의 하루" 영상 관람</li>
+          <li>캐쥬얼한 소통 간담회</li>
+          <li>봄날의 특별 만찬 🌸</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing-msg">
+    💐 소중한 여신분들과 함께<br/>따뜻하고 특별한 봄날을 만들어가요!<br/><strong>참석을 진심으로 기다리고 있습니다 🌸</strong>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('petalsContainer');
+  for(let i=0; i<20; i++){
+    const p = document.createElement('div'); p.classList.add('petal');
+    p.style.left = Math.random()*100+'%'; p.style.animationDuration = (Math.random()*5+5)+'s';
+    container.appendChild(p);
+  }
+  function checkCode() {
+    if(document.getElementById('secretInput').value.trim() === '여신') {
+      document.getElementById('page1').style.display='none'; document.getElementById('page2').style.display='flex';
+    } else {
+      document.getElementById('errorMsg').style.display='block';
+    }
+  }
+</script>
+</body>
+</html>
